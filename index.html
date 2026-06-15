@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>田园物语 - 农场经营</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="960" height="640"></canvas>
+        
+        <div id="main-menu" class="overlay hidden">
+            <div class="menu-box">
+                <h1>🌾 田园物语</h1>
+                <p class="subtitle">农场种植经营</p>
+                <button class="btn btn-primary" id="btn-new-game">新游戏</button>
+                <button class="btn" id="btn-load-game">读取存档</button>
+                <button class="btn" id="btn-about">关于</button>
+            </div>
+        </div>
+
+        <div id="load-menu" class="overlay hidden">
+            <div class="menu-box">
+                <h2>选择存档</h2>
+                <div id="save-slots"></div>
+                <button class="btn" id="btn-back-menu">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="top-bar" class="hidden">
+            <div class="stat"><span class="icon">💰</span><span id="stat-money">0</span></div>
+            <div class="stat"><span class="icon">📅</span><span id="stat-date">春 第1天</span></div>
+            <div class="stat"><span class="icon">☀️</span><span id="stat-weather">晴</span></div>
+            <div class="stat"><span class="icon">⏰</span><span id="stat-time">6:00</span></div>
+            <div class="top-actions">
+                <button class="icon-btn" id="btn-save" title="保存">💾</button>
+                <button class="icon-btn" id="btn-menu" title="菜单">☰</button>
+            </div>
+        </div>
+
+        <div id="bottom-bar" class="hidden">
+            <button class="tool-btn active" data-tool="hoe" title="开垦">
+                <span class="tool-icon">⛏️</span>
+                <span class="tool-name">开垦</span>
+            </button>
+            <button class="tool-btn" data-tool="seed" title="播种">
+                <span class="tool-icon">🌱</span>
+                <span class="tool-name">播种</span>
+            </button>
+            <button class="tool-btn" data-tool="water" title="浇水">
+                <span class="tool-icon">💧</span>
+                <span class="tool-name">浇水</span>
+            </button>
+            <button class="tool-btn" data-tool="fertilize" title="施肥">
+                <span class="tool-icon">🧪</span>
+                <span class="tool-name">施肥</span>
+            </button>
+            <button class="tool-btn" data-tool="harvest" title="收获">
+                <span class="tool-icon">🧺</span>
+                <span class="tool-name">收获</span>
+            </button>
+            <button class="tool-btn" data-tool="remove" title="清除">
+                <span class="tool-icon">🗑️</span>
+                <span class="tool-name">清除</span>
+            </button>
+            <div class="divider"></div>
+            <button class="panel-btn" data-panel="shop" title="商店">
+                <span class="tool-icon">🏪</span>
+                <span class="tool-name">商店</span>
+            </button>
+            <button class="panel-btn" data-panel="warehouse" title="仓库">
+                <span class="tool-icon">📦</span>
+                <span class="tool-name">仓库</span>
+            </button>
+            <button class="panel-btn" data-panel="quests" title="任务">
+                <span class="tool-icon">📋</span>
+                <span class="tool-name">任务</span>
+            </button>
+            <button class="panel-btn" data-panel="facilities" title="设施">
+                <span class="tool-icon">🏗️</span>
+                <span class="tool-name">设施</span>
+            </button>
+            <button class="panel-btn" data-panel="achievements" title="成就">
+                <span class="tool-icon">🏆</span>
+                <span class="tool-name">成就</span>
+            </button>
+            <button class="panel-btn" id="btn-next-day" title="结束今天">
+                <span class="tool-icon">🌙</span>
+                <span class="tool-name">睡觉</span>
+            </button>
+        </div>
+
+        <div id="panel-shop" class="panel hidden">
+            <div class="panel-header">
+                <h2>🏪 商店</h2>
+                <button class="close-btn" data-close="shop">✕</button>
+            </div>
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="seeds">种子</button>
+                <button class="tab-btn" data-tab="items">道具</button>
+                <button class="tab-btn" data-tab="sell">出售</button>
+            </div>
+            <div class="panel-content" id="shop-content"></div>
+            <div class="panel-footer">
+                <span>市价波动: <span id="market-trend">--</span></span>
+            </div>
+        </div>
+
+        <div id="panel-warehouse" class="panel hidden">
+            <div class="panel-header">
+                <h2>📦 仓库</h2>
+                <button class="close-btn" data-close="warehouse">✕</button>
+            </div>
+            <div class="panel-content" id="warehouse-content"></div>
+            <div class="panel-footer">
+                <span>容量: <span id="warehouse-capacity">0/50</span></span>
+            </div>
+        </div>
+
+        <div id="panel-quests" class="panel hidden">
+            <div class="panel-header">
+                <h2>📋 任务</h2>
+                <button class="close-btn" data-close="quests">✕</button>
+            </div>
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="daily">每日订单</button>
+                <button class="tab-btn" data-tab="bounty">悬赏任务</button>
+            </div>
+            <div class="panel-content" id="quests-content"></div>
+        </div>
+
+        <div id="panel-facilities" class="panel hidden">
+            <div class="panel-header">
+                <h2>🏗️ 设施</h2>
+                <button class="close-btn" data-close="facilities">✕</button>
+            </div>
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="buildings">建筑</button>
+                <button class="tab-btn" data-tab="machines">农机</button>
+                <button class="tab-btn" data-tab="livestock">牲畜</button>
+            </div>
+            <div class="panel-content" id="facilities-content"></div>
+        </div>
+
+        <div id="panel-achievements" class="panel hidden">
+            <div class="panel-header">
+                <h2>🏆 成就</h2>
+                <button class="close-btn" data-close="achievements">✕</button>
+            </div>
+            <div class="panel-content" id="achievements-content"></div>
+        </div>
+
+        <div id="daily-report" class="overlay hidden">
+            <div class="menu-box wide">
+                <h2>📊 每日结算</h2>
+                <div id="report-content"></div>
+                <button class="btn btn-primary" id="btn-close-report">开始新的一天</button>
+            </div>
+        </div>
+
+        <div id="event-popup" class="overlay hidden">
+            <div class="menu-box">
+                <h2 id="event-title">事件</h2>
+                <p id="event-desc"></p>
+                <div id="event-choices"></div>
+            </div>
+        </div>
+
+        <div id="gameover" class="overlay hidden">
+            <div class="menu-box">
+                <h2>💸 农场破产</h2>
+                <p>资金耗尽，无法继续经营...</p>
+                <button class="btn btn-primary" id="btn-restart">重新开始</button>
+                <button class="btn" id="btn-gameover-menu">返回主菜单</button>
+            </div>
+        </div>
+
+        <div id="toast-container"></div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "items": {
+    "fertilizer_basic": {
+      "id": "fertilizer_basic",
+      "name": "普通肥料",
+      "icon": "🧪",
+      "description": "加速作物生长25%，提高产量10%",
+      "type": "fertilizer",
+      "price": 40,
+      "growthBoost": 0.25,
+      "yieldBoost": 0.1,
+      "quality": "basic"
+    },
+    "fertilizer_quality": {
+      "id": "fertilizer_quality",
+      "name": "优质肥料",
+      "icon": "💊",
+      "description": "加速作物生长50%，提高产量25%",
+      "type": "fertilizer",
+      "price": 100,
+      "growthBoost": 0.5,
+      "yieldBoost": 0.25,
+      "quality": "quality"
+    },
+    "fertilizer_super": {
+      "id": "fertilizer_super",
+      "name": "超级肥料",
+      "icon": "✨",
+      "description": "加速作物生长100%，提高产量50%，免疫病虫害",
+      "type": "fertilizer",
+      "price": 250,
+      "growthBoost": 1.0,
+      "yieldBoost": 0.5,
+      "pestImmune": true,
+      "diseaseImmune": true,
+      "quality": "super"
+    },
+    "pesticide": {
+      "id": "pesticide",
+      "name": "杀虫剂",
+      "icon": "🧴",
+      "description": "治愈作物虫害，预防3天虫害",
+      "type": "pesticide",
+      "price": 60,
+      "effectDays": 3
+    },
+    "fungicide": {
+      "id": "fungicide",
+      "name": "杀菌剂",
+      "icon": "🧪",
+      "description": "治愈作物病害，预防3天病害",
+      "type": "fungicide",
+      "price": 60,
+      "effectDays": 3
+    },
+    "watering_can_upgrade": {
+      "id": "watering_can_upgrade",
+      "name": "洒水壶升级券",
+      "icon": "🚿",
+      "description": "升级洒水壶，一次可浇3x3范围",
+      "type": "upgrade",
+      "price": 500
+    },
+    "pickled_turnip": {
+      "id": "pickled_turnip",
+      "name": "腌芜菁",
+      "icon": "🥫",
+      "description": "加工后的芜菁，售价翻倍",
+      "type": "processed",
+      "basePrice": 120,
+      "source": "turnip"
+    },
+    "fries": {
+      "id": "fries",
+      "name": "薯条",
+      "icon": "🍟",
+      "description": "加工后的土豆，售价大幅提升",
+      "type": "processed",
+      "basePrice": 280,
+      "source": "potato"
+    },
+    "strawberry_jam": {
+      "id": "strawberry_jam",
+      "name": "草莓酱",
+      "icon": "🍯",
+      "description": "加工后的草莓，美味！",
+      "type": "processed",
+      "basePrice": 400,
+      "source": "strawberry"
+    },
+    "tomato_sauce": {
+      "id": "tomato_sauce",
+      "name": "番茄酱",
+      "icon": "🥫",
+      "description": "加工后的番茄",
+      "type": "processed",
+      "basePrice": 450,
+      "source": "tomato"
+    },
+    "popcorn": {
+      "id": "popcorn",
+      "name": "爆米花",
+      "icon": "🍿",
+      "description": "加工后的玉米",
+      "type": "processed",
+      "basePrice": 350,
+      "source": "corn"
+    },
+    "pumpkin_pie": {
+      "id": "pumpkin_pie",
+      "name": "南瓜派",
+      "icon": "🥧",
+      "description": "加工后的南瓜，节日热门",
+      "type": "processed",
+      "basePrice": 700,
+      "source": "pumpkin"
+    },
+    "sauerkraut": {
+      "id": "sauerkraut",
+      "name": "酸菜",
+      "icon": "🥬",
+      "description": "发酵的卷心菜",
+      "type": "processed",
+      "basePrice": 400,
+      "source": "cabbage"
+    },
+    "flour": {
+      "id": "flour",
+      "name": "面粉",
+      "icon": "🌾",
+      "description": "磨好的小麦粉",
+      "type": "processed",
+      "basePrice": 180,
+      "source": "wheat"
+    },
+    "wine": {
+      "id": "wine",
+      "name": "葡萄酒",
+      "icon": "🍷",
+      "description": "陈酿葡萄酒，高档商品",
+      "type": "processed",
+      "basePrice": 900,
+      "source": "grape"
+    },
+    "chicken_feed": {
+      "id": "chicken_feed",
+      "name": "鸡饲料",
+      "icon": "🌾",
+      "description": "喂养鸡的饲料",
+      "type": "feed",
+      "price": 10
+    },
+    "cow_feed": {
+      "id": "cow_feed",
+      "name": "牛饲料",
+      "icon": "🌾",
+      "description": "喂养牛的饲料",
+      "type": "feed",
+      "price": 25
+    },
+    "egg": {
+      "id": "egg",
+      "name": "鸡蛋",
+      "icon": "🥚",
+      "description": "新鲜鸡蛋",
+      "type": "animal_product",
+      "basePrice": 50
+    },
+    "milk": {
+      "id": "milk",
+      "name": "牛奶",
+      "icon": "🥛",
+      "description": "新鲜牛奶",
+      "type": "animal_product",
+      "basePrice": 120
+    },
+    "cheese": {
+      "id": "cheese",
+      "name": "奶酪",
+      "icon": "🧀",
+      "description": "加工后的牛奶",
+      "type": "processed",
+      "basePrice": 300,
+      "source": "milk"
+    }
+  },
+  "categories": {
+    "fertilizer": "肥料",
+    "pesticide": "农药",
+    "fungicide": "杀菌剂",
+    "processed": "加工品",
+    "animal_product": "畜产品",
+    "feed": "饲料",
+    "upgrade": "升级道具"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "buildings": {
+    "warehouse": {
+      "id": "warehouse",
+      "name": "仓库",
+      "icon": "📦",
+      "description": "存储你的农作物和道具",
+      "levels": [
+        { "level": 1, "capacity": 50,  "cost": 0,     "unlocked": true },
+        { "level": 2, "capacity": 100, "cost": 2000,  "description": "扩大仓库容量到100格" },
+        { "level": 3, "capacity": 200, "cost": 8000,  "description": "扩大仓库容量到200格" },
+        { "level": 4, "capacity": 500, "cost": 20000, "description": "扩大仓库容量到500格" }
+      ]
+    },
+    "greenhouse": {
+      "id": "greenhouse",
+      "name": "温室",
+      "icon": "🏡",
+      "description": "可种植非当季作物，抵御恶劣天气",
+      "levels": [
+        { "level": 1, "tiles": 4,  "cost": 5000,  "description": "解锁4格温室地块" },
+        { "level": 2, "tiles": 9,  "cost": 15000, "description": "扩大温室到9格" },
+        { "level": 3, "tiles": 16, "cost": 40000, "description": "扩大温室到16格" }
+      ]
+    },
+    "irrigation": {
+      "id": "irrigation",
+      "name": "灌溉系统",
+      "icon": "💧",
+      "description": "自动浇水系统",
+      "levels": [
+        { "level": 1, "autoTiles": 0, "cost": 0,     "unlocked": true, "description": "手动浇水" },
+        { "level": 2, "autoTiles": 4, "cost": 3000,  "description": "每日自动浇水4格" },
+        { "level": 3, "autoTiles": 9, "cost": 12000, "description": "每日自动浇水9格" },
+        { "level": 4, "autoTiles": 16, "cost": 30000, "description": "每日自动浇水16格" }
+      ]
+    },
+    "processor": {
+      "id": "processor",
+      "name": "加工厂",
+      "icon": "🏭",
+      "description": "将作物加工成更高价值的产品",
+      "levels": [
+        { "level": 1, "dailyProcess": 1, "cost": 3000,  "description": "每日可加工1次" },
+        { "level": 2, "dailyProcess": 3, "cost": 10000, "description": "每日可加工3次" },
+        { "level": 3, "dailyProcess": 5, "priceBoost": 1.2, "cost": 25000, "description": "每日可加工5次，售价+20%" }
+      ]
+    },
+    "livestock_pen": {
+      "id": "livestock_pen",
+      "name": "牲畜围栏",
+      "icon": "🐄",
+      "description": "饲养牲畜获取产品",
+      "levels": [
+        { "level": 1, "capacity": 2,  "cost": 4000,  "description": "可饲养2只牲畜" },
+        { "level": 2, "capacity": 5,  "cost": 12000, "description": "可饲养5只牲畜" },
+        { "level": 3, "capacity": 10, "cost": 30000, "description": "可饲养10只牲畜" }
+      ]
+    }
+  },
+  "machines": {
+    "auto_harvester": {
+      "id": "auto_harvester",
+      "name": "自动收割机",
+      "icon": "🚜",
+      "description": "自动收获成熟作物",
+      "cost": 10000,
+      "effect": {
+        "dailyHarvest": 4
+      }
+    },
+    "auto_fertilizer": {
+      "id": "auto_fertilizer",
+      "name": "自动施肥机",
+      "icon": "🚛",
+      "description": "自动为作物施肥",
+      "cost": 15000,
+      "effect": {
+        "dailyFertilize": 4
+      }
+    }
+  },
+  "livestock": {
+    "chicken": {
+      "id": "chicken",
+      "name": "鸡",
+      "icon": "🐔",
+      "description": "每2天下蛋",
+      "cost": 500,
+      "product": "egg",
+      "productDays": 2,
+      "feedPerDay": 1,
+      "feedItem": "chicken_feed"
+    },
+    "cow": {
+      "id": "cow",
+      "name": "奶牛",
+      "icon": "🐄",
+      "description": "每天产奶",
+      "cost": 2000,
+      "product": "milk",
+      "productDays": 1,
+      "feedPerDay": 2,
+      "feedItem": "cow_feed"
+    }
+  },
+  "tile_upgrades": {
+    "quality": {
+      "id": "quality",
+      "name": "优质土壤",
+      "icon": "🟫",
+      "description": "升级单块地块，产量+20%",
+      "cost": 500,
+      "yieldBoost": 0.2
+    }
+  }
+}

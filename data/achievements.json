@@ -1,0 +1,140 @@
+{
+  "achievements": [
+    {
+      "id": "first_crop",
+      "name": "第一颗种子",
+      "icon": "🌱",
+      "description": "种植第一颗作物",
+      "type": "plant_count",
+      "target": 1,
+      "rewards": { "money": 50 }
+    },
+    {
+      "id": "plant_10",
+      "name": "初学耕耘",
+      "icon": "🌾",
+      "description": "累计种植10颗作物",
+      "type": "plant_count",
+      "target": 10,
+      "rewards": { "money": 100 }
+    },
+    {
+      "id": "plant_50",
+      "name": "勤劳农夫",
+      "icon": "👨‍🌾",
+      "description": "累计种植50颗作物",
+      "type": "plant_count",
+      "target": 50,
+      "rewards": { "money": 300 }
+    },
+    {
+      "id": "plant_200",
+      "name": "农业大师",
+      "icon": "🏆",
+      "description": "累计种植200颗作物",
+      "type": "plant_count",
+      "target": 200,
+      "rewards": { "money": 1000 }
+    },
+    {
+      "id": "first_harvest",
+      "name": "初尝收获",
+      "icon": "🧺",
+      "description": "收获第一颗作物",
+      "type": "harvest_count",
+      "target": 1,
+      "rewards": { "money": 50 }
+    },
+    {
+      "id": "harvest_100",
+      "name": "丰收之喜",
+      "icon": "🎃",
+      "description": "累计收获100颗作物",
+      "type": "harvest_count",
+      "target": 100,
+      "rewards": { "money": 500 }
+    },
+    {
+      "id": "money_1000",
+      "name": "小有积蓄",
+      "icon": "💰",
+      "description": "累计赚取1000金币",
+      "type": "money_earned",
+      "target": 1000,
+      "rewards": { "money": 100 }
+    },
+    {
+      "id": "money_10000",
+      "name": "致富之路",
+      "icon": "💵",
+      "description": "累计赚取10000金币",
+      "type": "money_earned",
+      "target": 10000,
+      "rewards": { "money": 1000 }
+    },
+    {
+      "id": "all_seasons",
+      "name": "四季轮回",
+      "icon": "🌍",
+      "description": "经历完整的一年四季",
+      "type": "season_cycle",
+      "target": 4,
+      "rewards": { "money": 500 }
+    },
+    {
+      "id": "first_processed",
+      "name": "初级加工",
+      "icon": "🏭",
+      "description": "加工第一个产品",
+      "type": "process_count",
+      "target": 1,
+      "rewards": { "money": 100 }
+    },
+    {
+      "id": "first_livestock",
+      "name": "牲畜饲养",
+      "icon": "🐔",
+      "description": "购买第一只牲畜",
+      "type": "livestock_count",
+      "target": 1,
+      "rewards": { "money": 200 }
+    },
+    {
+      "id": "greenhouse_unlock",
+      "name": "温室落成",
+      "icon": "🏡",
+      "description": "建造温室",
+      "type": "building_level",
+      "building": "greenhouse",
+      "target": 1,
+      "rewards": { "money": 500 }
+    },
+    {
+      "id": "crops_all",
+      "name": "作物收藏家",
+      "icon": "🌽",
+      "description": "收获所有种类的作物",
+      "type": "unique_crops",
+      "target": 10,
+      "rewards": { "money": 2000 }
+    },
+    {
+      "id": "survive_year",
+      "name": "一年之约",
+      "icon": "📅",
+      "description": "经营农场满一年",
+      "type": "days_survived",
+      "target": 120,
+      "rewards": { "money": 3000 }
+    },
+    {
+      "id": "bankrupt",
+      "name": "东山再起",
+      "icon": "💔",
+      "description": "经历破产并重新开始",
+      "type": "bankrupt_count",
+      "target": 1,
+      "rewards": { "money": 0 }
+    }
+  ]
+}

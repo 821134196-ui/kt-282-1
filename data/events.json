@@ -1,0 +1,254 @@
+{
+  "weather": {
+    "sunny": {
+      "id": "sunny",
+      "name": "晴天",
+      "icon": "☀️",
+      "description": "阳光明媚，作物正常生长",
+      "growthMod": 1.0,
+      "waterMod": 1.0,
+      "weight": 50
+    },
+    "cloudy": {
+      "id": "cloudy",
+      "name": "多云",
+      "icon": "⛅",
+      "description": "阴天，水分蒸发慢",
+      "growthMod": 1.0,
+      "waterMod": 0.7,
+      "weight": 25
+    },
+    "rainy": {
+      "id": "rainy",
+      "name": "雨天",
+      "icon": "🌧️",
+      "description": "下雨，自动浇水但可能诱发病害",
+      "growthMod": 1.1,
+      "waterMod": 0.0,
+      "autoWater": true,
+      "diseaseMod": 1.5,
+      "weight": 15
+    },
+    "storm": {
+      "id": "storm",
+      "name": "暴风雨",
+      "icon": "⛈️",
+      "description": "暴风雨，作物有损伤风险",
+      "growthMod": 0.8,
+      "waterMod": 0.0,
+      "autoWater": true,
+      "diseaseMod": 2.0,
+      "damageChance": 0.1,
+      "weight": 5
+    },
+    "drought": {
+      "id": "drought",
+      "name": "干旱",
+      "icon": "🏜️",
+      "description": "干旱天气，作物需水量翻倍",
+      "growthMod": 0.7,
+      "waterMod": 2.0,
+      "witherMod": 1.5,
+      "weight": 3
+    },
+    "snow": {
+      "id": "snow",
+      "name": "雪天",
+      "icon": "❄️",
+      "description": "冬季降雪，温室外作物停止生长",
+      "growthMod": 0.0,
+      "waterMod": 0.5,
+      "onlySeasons": ["winter"],
+      "weight": 30
+    }
+  },
+  "disasters": {
+    "locust": {
+      "id": "locust",
+      "name": "蝗虫灾害",
+      "icon": "🦗",
+      "description": "蝗虫来袭！未受保护的作物将被啃食",
+      "affectedTiles": 0.2,
+      "killChance": 0.5,
+      "weight": 5
+    },
+    "plant_disease": {
+      "id": "plant_disease",
+      "name": "疫病爆发",
+      "icon": "🦠",
+      "description": "农田疫病蔓延，多块作物染病",
+      "affectedTiles": 0.3,
+      "diseaseChance": 0.7,
+      "weight": 5
+    }
+  },
+  "random_events": [
+    {
+      "id": "traveling_merchant",
+      "name": "流浪商人",
+      "icon": "🧙",
+      "description": "一位流浪商人经过你的农场，他有稀有物品出售。",
+      "seasons": ["spring", "summer", "fall", "winter"],
+      "weight": 10,
+      "choices": [
+        {
+          "text": "查看商品 (随机折扣种子包)",
+          "effect": { "type": "shop_discount", "value": 0.5 }
+        },
+        {
+          "text": "礼貌拒绝",
+          "effect": { "type": "none" }
+        }
+      ]
+    },
+    {
+      "id": "festival_invitation",
+      "name": "节日邀请",
+      "icon": "🎉",
+      "description": "镇上即将举办丰收节，邀请你带着作物参展。",
+      "seasons": ["fall"],
+      "weight": 8,
+      "choices": [
+        {
+          "text": "参加 (提交3个任意作物，奖励丰厚)",
+          "requirement": { "type": "any_crop", "amount": 3 },
+          "effect": { "type": "money", "value": 500 }
+        },
+        {
+          "text": "婉拒邀请",
+          "effect": { "type": "none" }
+        }
+      ]
+    },
+    {
+      "id": "lost_puppy",
+      "name": "迷路小狗",
+      "icon": "🐶",
+      "description": "一只可爱的小狗在你的农场迷路了。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "收留并照顾它 (-50金币，+好感)",
+          "cost": { "money": 50 },
+          "effect": { "type": "friendship", "value": 10 }
+        },
+        {
+          "text": "帮它寻找主人",
+          "effect": { "type": "friendship", "value": 5 }
+        }
+      ]
+    },
+    {
+      "id": "treasure_found",
+      "name": "意外收获",
+      "icon": "💎",
+      "description": "你在翻地时挖到了一个旧盒子！",
+      "weight": 4,
+      "choices": [
+        {
+          "text": "打开它",
+          "effect": { "type": "random", "options": [
+            { "type": "money", "value": 300, "weight": 50 },
+            { "type": "money", "value": 800, "weight": 30 },
+            { "type": "item", "value": "fertilizer_super", "amount": 3, "weight": 20 }
+          ]}
+        }
+      ]
+    },
+    {
+      "id": "weather_warning",
+      "name": "天气预报",
+      "icon": "📻",
+      "description": "气象台发布了明天的天气预报。",
+      "weight": 12,
+      "choices": [
+        {
+          "text": "收听预报",
+          "effect": { "type": "weather_preview" }
+        },
+        {
+          "text": "不听也罢",
+          "effect": { "type": "none" }
+        }
+      ]
+    },
+    {
+      "id": "neighbor_gift",
+      "name": "邻居馈赠",
+      "icon": "👨‍🌾",
+      "description": "邻居老王给你送来了一些物资。",
+      "weight": 8,
+      "choices": [
+        {
+          "text": "感谢收下",
+          "effect": { "type": "random_gift" }
+        }
+      ]
+    },
+    {
+      "id": "market_boom",
+      "name": "市场繁荣",
+      "icon": "📈",
+      "description": "镇上报刊报道农作物需求大涨！",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "太好了！",
+          "effect": { "type": "price_boost", "value": 1.5, "days": 3 }
+        }
+      ]
+    },
+    {
+      "id": "market_crash",
+      "name": "市场低迷",
+      "icon": "📉",
+      "description": "农产品供应过剩，价格下跌。",
+      "weight": 6,
+      "choices": [
+        {
+          "text": "真糟糕...",
+          "effect": { "type": "price_boost", "value": 0.6, "days": 3 }
+        }
+      ]
+    }
+  ],
+  "festivals": [
+    {
+      "id": "spring_festival",
+      "name": "春节庆典",
+      "icon": "🌸",
+      "season": "spring",
+      "day": 15,
+      "description": "春日祭典，镇上的人们聚在一起庆祝春天的到来。",
+      "rewards": { "money": 200, "item": "fertilizer_basic", "amount": 5 }
+    },
+    {
+      "id": "summer_festival",
+      "name": "夏日祭",
+      "icon": "🎆",
+      "season": "summer",
+      "day": 15,
+      "description": "夏日烟花大会，最美的烟花送给最勤劳的农夫。",
+      "rewards": { "money": 300, "item": "pesticide", "amount": 3 }
+    },
+    {
+      "id": "harvest_festival",
+      "name": "丰收节",
+      "icon": "🎃",
+      "season": "fall",
+      "day": 15,
+      "description": "一年一度的丰收庆典，展示你最好的南瓜吧！",
+      "rewards": { "money": 500, "item": "fertilizer_quality", "amount": 3 },
+      "cropContest": { "crop": "pumpkin", "prize": 1000 }
+    },
+    {
+      "id": "winter_festival",
+      "name": "冬日庆典",
+      "icon": "🎄",
+      "season": "winter",
+      "day": 15,
+      "description": "星夜祭，大家互相交换礼物。",
+      "rewards": { "money": 400, "item": "fertilizer_super", "amount": 2 }
+    }
+  ]
+}

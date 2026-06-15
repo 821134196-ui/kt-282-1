@@ -1,0 +1,92 @@
+{
+  "daily_quest_templates": [
+    {
+      "id": "harvest_x_crops",
+      "name": "勤劳农夫",
+      "description": "收获 {amount} 个任意作物",
+      "type": "harvest",
+      "params": { "amount": [3, 5, 8, 10] },
+      "rewards": { "money": [60, 100, 160, 200] }
+    },
+    {
+      "id": "sell_crops",
+      "name": "商人之路",
+      "description": "出售价值 {amount} 金币的作物",
+      "type": "sell",
+      "params": { "amount": [100, 200, 300, 500] },
+      "rewards": { "money": [50, 100, 150, 250] }
+    },
+    {
+      "id": "plant_x_crops",
+      "name": "播种能手",
+      "description": "播种 {amount} 次",
+      "type": "plant",
+      "params": { "amount": [3, 5, 8, 12] },
+      "rewards": { "money": [40, 80, 120, 180] }
+    },
+    {
+      "id": "water_x_times",
+      "name": "辛勤浇水",
+      "description": "浇水 {amount} 次",
+      "type": "water",
+      "params": { "amount": [5, 10, 15, 20] },
+      "rewards": { "money": [30, 60, 90, 120] }
+    },
+    {
+      "id": "harvest_specific",
+      "name": "{crop}大丰收",
+      "description": "收获 {amount} 个{crop_name}",
+      "type": "harvest_specific",
+      "cropPool": ["turnip", "potato", "tomato", "corn", "carrot", "pumpkin", "wheat", "strawberry", "cabbage"],
+      "params": { "amount": [2, 4, 6] },
+      "rewards": { "money": [80, 160, 240] }
+    }
+  ],
+  "bounty_quests": [
+    {
+      "id": "bounty_1",
+      "name": "新手挑战",
+      "description": "在30天内赚取5000金币",
+      "type": "money_target",
+      "target": 5000,
+      "timeLimit": 30,
+      "rewards": { "money": 1000, "item": "fertilizer_quality", "amount": 5 }
+    },
+    {
+      "id": "bounty_2",
+      "name": "丰收季节",
+      "description": "累计收获100个作物",
+      "type": "harvest_total",
+      "target": 100,
+      "rewards": { "money": 2000 }
+    },
+    {
+      "id": "bounty_3",
+      "name": "种植大师",
+      "description": "解锁所有基础作物",
+      "type": "unlock_crops",
+      "target": 8,
+      "rewards": { "money": 3000, "item": "fertilizer_super", "amount": 10 }
+    },
+    {
+      "id": "bounty_4",
+      "name": "仓库扩建",
+      "description": "将仓库升级到3级",
+      "type": "upgrade_warehouse",
+      "target": 3,
+      "rewards": { "money": 1500 }
+    },
+    {
+      "id": "bounty_5",
+      "name": "农业帝国",
+      "description": "累计赚取50000金币",
+      "type": "money_total",
+      "target": 50000,
+      "rewards": { "money": 10000 }
+    }
+  ],
+  "categories": {
+    "daily": "每日订单",
+    "bounty": "悬赏任务"
+  }
+}
